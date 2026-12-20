@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AfterHours — Watch Together</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">▶</span> afterhours</a>
+    <div class="top-note">YOUR PRIVATE CINEMA</div>
+  </header>
+
+  <main>
+    <section id="entry" class="entry-card">
+      <div class="eyebrow">MOVIES ARE BETTER TOGETHER</div>
+      <h1>Your people.<br><span>Your movie night.</span></h1>
+      <p class="muted">Create a private room or join your friends with a room code.</p>
+      <label>Your name<input id="name" maxlength="24" placeholder="e.g. Alex" autocomplete="nickname"></label>
+      <div class="entry-actions">
+        <button id="createBtn" class="primary">Create a room</button>
+        <div class="join-row"><input id="roomCode" maxlength="12" placeholder="ROOM CODE"><button id="joinBtn" class="secondary">Join</button></div>
+      </div>
+      <p class="fineprint">Use videos you have permission to access. External sites may block embedding.</p>
+    </section>
+
+    <section id="watch" class="watch-layout hidden">
+      <div class="main-column">
+        <div class="room-heading">
+          <div><div class="eyebrow">NOW WATCHING TOGETHER</div><h2>Movie room <span id="roomLabel"></span></h2></div>
+          <button id="copyBtn" class="secondary small">Copy invite code</button>
+        </div>
+        <div class="player-wrap">
+          <video id="player" controls playsinline></video>
+          <div id="emptyPlayer" class="empty-player"><div class="play-symbol">▶</div><h3>Pick tonight's movie</h3><p>Paste a direct video link below to get started.</p></div>
+        </div>
+        <div class="movie-input">
+          <input id="mediaUrl" type="url" placeholder="Paste a direct MP4 / WebM video URL">
+          <button id="loadBtn" class="primary">Load movie</button>
+        </div>
+        <p class="hint">Works with direct video-file URLs (MP4/WebM). A normal movie-page URL usually won't work unless that site provides an allowed embed.</p>
+        <div class="room-footer"><span class="live-dot"></span><span id="viewerCount">1 person here</span><span>•</span><span>Share code <b id="footerCode"></b> with friends</span></div>
+      </div>
+
+      <aside class="chat-panel">
+        <div class="chat-head"><div><div class="eyebrow">THE GROUP</div><h3>Room chat</h3></div><span class="chat-status">LIVE</span></div>
+        <div id="messages" class="messages"><div class="welcome-msg">Welcome in. Keep the popcorn close 🍿</div></div>
+        <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="300" placeholder="Say something…"><button aria-label="Send">➤</button></form>
+      </aside>
+    </section>
+  </main>
+  <footer>AFTERHOURS <span>·</span> MADE FOR MOVIE NIGHTS</footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
